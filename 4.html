@@ -1,0 +1,29 @@
+// ...existing code...
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buttons</title>
+  <style>button{margin:6px;padding:6px 10px}.on{background:#28a745;color:#fff}</style>
+</head>
+<body>
+  <div id="btns">
+    <button data-act="alert">Alert</button>
+    <button id="count">Clicks: 0</button>
+    <button id="toggle">Toggle</button>
+  </div>
+  <div id="out"></div>
+
+  <script>
+    let c = 0;
+    document.getElementById('btns').addEventListener('click', e => {
+      const t = e.target;
+      if (t.dataset.act === 'alert') alert('Alert button clicked');
+      else if (t.id === 'count') t.textContent = `Clicks: ${++c}`, document.getElementById('out').textContent = `Count ${c}`;
+      else if (t.id === 'toggle') t.classList.toggle('on'), document.getElementById('out').textContent = `Toggle ${t.classList.contains('on') ? 'ON' : 'OFF'}`;
+    });
+  </script>
+</body>
+</html>
+// ...existing code...

@@ -1,0 +1,87 @@
+
+### **Step 1: Login to MySQL**
+
+Open Command Prompt / Terminal and run:
+
+```bash
+mysql -u root -p
+```
+
+* `-u root` → username (replace if your MySQL user is different)
+* `-p` → prompts for password
+
+Enter your MySQL password when prompted.
+
+---
+
+### **Step 2: Create a Database**
+
+```sql
+CREATE DATABASE school;
+```
+
+* This creates a new database named `school`.
+
+Check it:
+
+```sql
+SHOW DATABASES;
+```
+
+---
+
+### **Step 3: Use the Database**
+
+```sql
+USE school;
+```
+
+* Switch to the `school` database to create tables inside it.
+
+---
+
+### **Step 4: Create a Table**
+
+```sql
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    age INT,
+    grade VARCHAR(10)
+);
+```
+
+* `id` → unique primary key, auto-incremented
+* `name` → student name, cannot be null
+* `age` → student age
+* `grade` → student grade
+
+---
+
+### **Step 5: Verify Table Creation**
+
+```sql
+SHOW TABLES;
+```
+
+* You should see `students` listed.
+
+---
+
+### **Step 6: Insert Sample Data (Optional)**
+
+```sql
+INSERT INTO students (name, age, grade) VALUES 
+('Sahil', 19, 'A'),
+('Alisha', 22, 'B'),
+('Arfa', 15, 'A');
+```
+
+Check data:
+
+```sql
+SELECT * FROM students;
+```
+
+* This displays all rows in the `students` table.
+

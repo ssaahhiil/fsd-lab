@@ -1,0 +1,97 @@
+Sure, Sahil 👍
+
+Here’s a **simple guide to using subqueries in MySQL** with examples you can run in the **MySQL command line client**.
+
+---
+
+### **1️⃣ Setup Example Table**
+
+Let’s assume we already have a `students` table:
+
+```sql
+USE school;
+
+CREATE TABLE IF NOT EXISTS students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    age INT,
+    grade VARCHAR(10)
+);
+
+INSERT INTO students (name, age, grade) VALUES
+('Sahil', 19, 'A'),
+('Alisha', 22, 'B'),
+('Arfa', 15, 'A'),
+('Rahul', 20, 'C'),
+('Sameer', 21, 'B');
+```
+
+---
+
+### **2️⃣ Subquery Examples**
+
+#### **a. Subquery in WHERE clause**
+
+Find students **older than the youngest student**:
+
+```sql
+SELECT * 
+FROM students
+WHERE age > (SELECT MIN(age) FROM students);
+```
+
+* Inner query: `(SELECT MIN(age) FROM students)` returns the minimum age.
+* Outer query: selects students older than that age.
+
+---
+
+#### **b. Subquery in FROM clause**
+
+Get the **average age** first, then list students older than average:
+
+```sql
+SELECT name, age
+FROM students
+WHERE age > (SELECT AVG(age) FROM students);
+```
+
+* Subquery calculates average age.
+* Outer query selects students older than that average.
+
+---
+
+#### **c. Subquery in SELECT clause**
+
+List students and show **difference between their age and maximum age**:
+
+```sql
+SELECT name, age,
+       (SELECT MAX(age) FROM students) - age AS age_diff
+FROM students;
+```
+
+* Inner query: `(SELECT MAX(age) FROM students)`
+* Outer query calculates `age_diff` for each student.
+
+---
+
+#### **d. Subquery with IN**
+
+Select students whose grade is the same as any student with age > 20:
+
+```sql
+SELECT * 
+FROM students
+WHERE grade IN (SELECT grade FROM students WHERE age > 20);
+```
+
+* Returns students with the same grade as students older than 20.
+
+---
+
+### ✅ Key Points about Subqueries:
+
+1. Subqueries are **queries inside queries**.
+2. Can be used in **WHERE, FROM, or SELECT** clauses.
+3. Can return **single value**, **list of values**, or **table**.
+
